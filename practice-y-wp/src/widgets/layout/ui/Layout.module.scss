@@ -1,0 +1,28 @@
+$px: calc(1 / 1440 * 100vw);
+
+.content {
+  margin: 0;
+
+
+}
+
+.headerContainerGlobal {
+  width: 100%;
+  background-color: white;
+
+  padding-top: calc(8 / 1440 * 100vw);
+  padding-bottom: calc(8 / 1440 * 100vw);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+  padding-right: calc(112 / 1440 * 100vw);
+  padding-left: calc(112 / 1440 * 100vw);
+  box-sizing: border-box;
+}
+
+.main {
+  margin-top: clamp(20px, calc(41 * $px), 41px);
+  margin-right: calc(112 / 1440 * 100vw);
+  margin-left: calc(112 / 1440 * 100vw);
+  //padding-right: calc(112 / 1440 * 100vw);
+  //padding-left: calc(112 / 1440 * 100vw);
+  box-sizing: border-box;
+}

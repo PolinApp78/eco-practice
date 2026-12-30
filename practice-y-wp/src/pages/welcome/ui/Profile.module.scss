@@ -1,0 +1,160 @@
+@use "../../../styles/variables" as *;
+$px: calc(1 / 1440 * 100vw);
+
+.page {
+  max-width: calc(640 / 1440 * 100vw);
+  padding: clamp(16px, calc(24 * $px), 24px) clamp(8px, calc(24 * $px), 24px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * $px);
+  flex-wrap: wrap;
+  margin-bottom: calc(24 * $px);
+
+  h1 {
+    margin: 0;
+    font-size: clamp(20px, calc(28 * $px), 28px);
+  }
+}
+
+.editBtn {
+  all: unset;
+  cursor: pointer;
+  padding: clamp(8px, calc(10 * $px), 10px) clamp(14px, calc(20 * $px), 20px);
+  border-radius: calc(10 * $px);
+  background: $primary-color;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(14px, calc(16 * $px), 16px);
+  text-align: center;
+
+  &:hover {
+    background: #9b5ce0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 2px;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * $px);
+  margin: 0;
+  padding: clamp(16px, calc(24 * $px), 24px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: calc(16 * $px);
+  background: #fff;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * $px);
+  }
+
+  dt {
+    font-size: clamp(12px, calc(13 * $px), 13px);
+    color: rgba(120, 120, 120, 1);
+  }
+
+  dd {
+    margin: 0;
+    font-size: clamp(14px, calc(16 * $px), 16px);
+    color: rgba(71, 71, 71, 1);
+  }
+}
+
+
+.avatar {
+  display: block;
+  width: clamp(64px, calc(96 * $px), 96px);
+  height: clamp(64px, calc(96 * $px), 96px);
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: calc(16 * $px);
+}
+
+%card {
+  margin: 0;
+  padding: clamp(16px, calc(24 * $px), 24px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: calc(16 * $px);
+  background: #fff;
+}
+
+.info {
+  @extend %card;
+
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * $px);
+  margin-bottom: calc(16 * $px);
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * $px);
+  }
+
+  dt {
+    font-size: clamp(12px, calc(13 * $px), 13px);
+    color: rgba(120, 120, 120, 1);
+  }
+
+  dd {
+    margin: 0;
+    font-size: clamp(14px, calc(16 * $px), 16px);
+    color: rgba(71, 71, 71, 1);
+  }
+}
+
+.card {
+  @extend %card;
+
+  margin-bottom: calc(16 * $px);
+
+  h2 {
+    margin: 0 0 calc(8 * $px);
+    font-size: clamp(16px, calc(18 * $px), 18px);
+    color: rgba(71, 71, 71, 1);
+  }
+
+  p {
+    margin: 0;
+    font-size: clamp(14px, calc(16 * $px), 16px);
+    line-height: 1.5;
+    color: rgba(71, 71, 71, 1);
+    white-space: pre-line;
+  }
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * $px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: clamp(4px, calc(6 * $px), 6px) clamp(10px, calc(12 * $px), 12px);
+    border-radius: calc(8 * $px);
+    background: rgba(0, 0, 0, 0.04);
+    font-size: clamp(13px, calc(14 * $px), 14px);
+    color: rgba(71, 71, 71, 1);
+  }
+}
+
+.avatar {
+  display: block;
+  width: clamp(64px, calc(96 * $px), 96px);
+  height: clamp(64px, calc(96 * $px), 96px);
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: calc(16 * $px);
+}

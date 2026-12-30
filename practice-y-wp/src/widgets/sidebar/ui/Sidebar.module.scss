@@ -1,0 +1,172 @@
+@use "../../../styles/variables" as *;
+$px: calc(1 / 1440 * 100vw);
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(20 / 1440 * 100vw);
+  flex-shrink: 0;
+  position: sticky;
+  top: calc(24 / 1440 * 100vw);
+  background-color: white;
+  border-radius: calc(20 / 1440 * 100vw);
+  padding: calc(20 / 1440 * 100vw);
+
+  width: calc(260 / 1440 * 100vw);
+  transition: width 0.25s ease;
+}
+
+.collapsed {
+  width: 72px;
+  padding: 16px;
+  align-items: center;
+}
+
+.collapsed .navLinks {
+  align-items: center;
+}
+
+.collapsed .navLink {
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+}
+
+.collapsed .footer {
+  align-items: center;
+}
+
+
+.menu {
+  flex-shrink: 0;
+}
+
+.logoutBtn {
+  all: unset;
+  cursor: pointer;
+  color: white;
+  background-color: $primary-color;
+  border-radius: calc(12 * $px);
+  padding: clamp(8px, calc(10 * $px), 10px) clamp(16px, calc(24 * $px), 24px);
+  font-size: clamp(14px, calc(16 * $px), 16px);
+
+  &:hover {
+    background-color: #9b5ce0;
+  }
+}
+
+.logo {
+  width: auto;
+  transition: height 0.25s ease;
+}
+
+.collapsed .logo {
+  height: 32px;
+}
+
+.navLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  gap: 8px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.navIcon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.navLabel {
+  font-size: 17px;
+  transition: opacity 0.2s ease;
+}
+
+.collapsed .navLabel {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.collapseBtn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+  }
+}
+
+.arrow {
+  width: 40px;
+  transition: transform 0.25s ease;
+}
+
+.collapsed .logoutBtn {
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .container {
+    width: 72px;
+    padding: 16px;
+    align-items: center;
+  }
+
+  .navLinks,
+  .footer {
+    align-items: center;
+  }
+
+  .navLink {
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+  }
+
+  .navLabel {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+  }
+
+  .logo {
+    height: 32px;
+  }
+
+  .logoutBtn {
+    opacity: 0;
+    pointer-events: none;
+    height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+}

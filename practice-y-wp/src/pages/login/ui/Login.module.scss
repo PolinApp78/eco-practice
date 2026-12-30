@@ -1,0 +1,121 @@
+@use "../../../styles/variables" as *;
+
+$px: calc(1 / 1440 * 100vw);
+
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(24px, calc(60 * $px), 60px) clamp(16px, calc(24 * $px), 24px);
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.card {
+  width: 100%;
+  max-width: clamp(320px, calc(440 * $px), 440px);
+  padding: clamp(20px, calc(32 * $px), 32px);
+  background: white;
+  border-radius: calc(24 * $px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, calc(16 * $px), 16px);
+
+  h2 {
+    margin: 0 0 clamp(4px, calc(8 * $px), 8px);
+    text-align: center;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, calc(6 * $px), 6px);
+
+  span:first-child {
+    font-size: clamp(13px, calc(14 * $px), 14px);
+    color: rgba(71, 71, 71, 1);
+  }
+
+  input {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    padding: clamp(10px, calc(12 * $px), 12px) clamp(12px, calc(16 * $px), 16px);
+    border: 1px solid rgba(48, 48, 48, 0.2);
+    border-radius: calc(12 * $px);
+    font-size: clamp(14px, calc(16 * $px), 16px);
+
+    &:focus-visible {
+      border-color: $primary-color;
+    }
+  }
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: clamp(12px, calc(14 * $px), 14px);
+  color: rgba(71, 71, 71, 1);
+
+  input {
+    margin-top: 2px;
+    accent-color: $primary-color;
+    flex-shrink: 0;
+  }
+}
+
+.error {
+  color: rgba(243, 22, 78, 1);
+  font-size: clamp(12px, calc(13 * $px), 13px);
+}
+
+.submit {
+  all: unset;
+  cursor: pointer;
+  text-align: center;
+  color: white;
+  background-color: $primary-color;
+  border-radius: calc(16 * $px);
+  padding: clamp(12px, calc(14 * $px), 14px);
+  font-size: clamp(14px, calc(16 * $px), 16px);
+  font-weight: 500;
+  margin-top: clamp(4px, calc(8 * $px), 8px);
+
+  &:hover {
+    background-color: #9b5ce0;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 2px;
+  }
+}
+
+.switch {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(13px, calc(14 * $px), 14px);
+
+  a {
+    color: $primary-color;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 16px 12px;
+  }
+
+  .card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+}

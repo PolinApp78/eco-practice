@@ -1,0 +1,179 @@
+@use "../../../styles/variables" as *;
+
+$px: calc(1 / 1440 * 100vw);
+
+.skillContainer {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * $px);
+  flex-direction: column;
+  //padding-top: clamp(10px, calc(15.5 * $px), 15.5px);
+  //padding-bottom: clamp(10px, calc(15.5 * $px), 15.5px);
+
+  //margin-right: clamp(16px, calc(112 * $px), 112px);
+  box-sizing: border-box;
+  min-width: calc(360 * $px);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * $px);
+  flex-direction: column;
+  //padding-top: clamp(10px, calc(15.5 * $px), 15.5px);
+  //padding-bottom: clamp(10px, calc(15.5 * $px), 15.5px);
+  width: 100%;
+}
+
+.containerRow {
+  display: flex;
+  flex-direction: row;
+  gap: calc(8 * $px);
+  flex-wrap: wrap;
+}
+
+.box {
+  width: 100%;
+  background-color: white;
+  //margin-top: clamp(20px, calc(41 * $px), 41px);
+  padding: clamp(14px, calc(20 * $px), 20px);
+  border-radius: calc(24 * $px);
+  max-width: calc(392 * $px);
+  box-sizing: border-box;
+}
+
+.specialities {
+  cursor: pointer;
+  font-size: clamp(13px, calc(16 * $px), 16px);
+  font-weight: 500;
+  border: 1px solid $primary-color;
+  border-radius: calc(12 * $px);
+  padding: clamp(8px, calc(10 * $px), 10px);
+
+  &:hover:not(.itemActive) {
+    opacity: 0.8;
+  }
+
+  &:hover {
+    background: #f2e8ff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 2px;
+  }
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+  width: 100%;
+}
+
+.skillsItem {
+  cursor: pointer;
+  border: 1px solid $primary-color;
+  border-radius: calc(12 * $px);
+  padding: clamp(8px, calc(10 * $px), 10px);
+  font-size: clamp(13px, calc(16 * $px), 16px);
+
+  &:hover:not(.skillsItemActive) {
+    opacity: 0.8;
+  }
+
+  &:hover {
+    background: #f2e8ff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 2px;
+  }
+}
+
+.input {
+  font-size: clamp(13px, calc(16 * $px), 16px);
+  font-weight: 500;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid $primary-color;
+  border-radius: calc(12 * $px);
+  padding: clamp(8px, calc(10 * $px), 10px);
+  cursor: pointer;
+}
+
+.item {
+  list-style: none;
+  margin: clamp(6px, calc(8 * $px), 8px) 0;
+  padding: 0;
+}
+
+.itemActive {
+  color: $primary-color;
+  font-weight: 600;
+  cursor: default;
+}
+
+.skillsItemActive {
+  color: $primary-color;
+  font-weight: 600;
+  cursor: default;
+}
+
+.showSkills {
+  color: $primary-color;
+  font-weight: 400;
+  cursor: pointer;
+  background-color: white;
+  font-size: clamp(13px, calc(16 * $px), 16px);
+  border: 1px solid $primary-color;
+  border-radius: calc(12 * $px);
+  padding: clamp(8px, calc(10 * $px), 10px);
+
+  &:hover {
+    background: #f2e8ff;
+  }
+}
+.resetBtn {
+  color: $primary-color;
+  font-weight: 400;
+  cursor: pointer;
+  margin: clamp(6px, calc(8 * $px), 10px);
+  background-color: white;
+  font-size: clamp(13px, calc(16 * $px), 16px);
+  border: 1px solid $primary-color;
+  border-radius: calc(12 * $px);
+  padding: clamp(8px, calc(10 * $px), 10px);
+
+  &:hover {
+    background: #f2e8ff;
+  }
+}
+
+
+@media (max-width: 1024px) {
+  .skillContainer {
+    width: 100%;
+    margin-right: calc(32 * $px);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .skillContainer {
+    width: 100%;
+    margin-right: 0;
+    padding: 0;
+  }
+
+  .box {
+    margin-top: 12px;
+    max-width: none;
+    border-radius: 16px;
+  }
+
+  .containerRow {
+    gap: 6px;
+  }
+}
+

@@ -1,0 +1,72 @@
+@use "../../../styles/variables" as *;
+
+$px: calc(1 / 1440 * 100vw);
+
+.mainContainerRow {
+    display: flex;
+    flex-direction: row;
+    gap: calc(20 * $px);
+}
+
+.sidebarOverlay {
+    display: none;
+}
+
+.closeMenu {
+    display: none;
+}
+
+
+@media (max-width: 768px) {
+    .mainContainerRow {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: -110%;
+        width: min(85vw, 360px);
+        height: 100dvh;
+        overflow-y: auto;
+        box-sizing: border-box;
+        padding: 16px;
+        background: #fff;
+        box-shadow: -2px 0 12px rgba(0, 0, 0, 0.15);
+        z-index: 1000;
+        transition: right 0.3s ease;
+    }
+
+    .sidebarOpen {
+        right: 0;
+    }
+
+    .sidebarOverlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 999;
+    }
+
+    .sidebarOverlayOpen {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .closeMenu {
+        display: block;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: none;
+        border: none;
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+        z-index: 1;
+    }
+}

@@ -1,0 +1,297 @@
+@use "../../../styles/variables" as *;
+
+$px: calc(1 / 1440 * 100vw);
+
+.optionsContainer {
+  //padding-top: clamp(10px, calc(15.5 * $px), 15.5px);
+  //padding-bottom: clamp(10px, calc(15.5 * $px), 15.5px);
+  display: flex;
+  gap: calc(20 * $px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * $px);
+}
+
+.containerRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: calc(20 * $px);
+  cursor: pointer;
+}
+
+.mainContainerRow {
+  display: flex;
+  flex-direction: row;
+  gap: calc(20 * $px);
+}
+
+.trainer {
+  //margin-left: clamp(16px, calc(112 * $px), 112px);
+  //margin-right: clamp(16px, calc(112 * $px), 112px);
+  background-color: white;
+  margin-top: clamp(20px, calc(41 * $px), 41px);
+  padding: clamp(14px, calc(20 * $px), 20px);
+  border-radius: calc(24 * $px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sbContainer {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * $px);
+  justify-content: space-between;
+}
+
+.arrow {
+  cursor: pointer;
+  user-select: none;
+}
+
+.accordion {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.accordionHidden {
+  grid-template-rows: 0fr;
+}
+
+.accordionInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.rank {
+  background-color: rgba(248, 248, 248, 1);
+  border-radius: calc(8 * $px);
+  padding: clamp(4px, calc(6 * $px), 6px);
+  font-weight: 600;
+  font-size: clamp(12px, calc(14 * $px), 14px);
+  white-space: nowrap;
+}
+
+.rankNumber {
+  background-color: $primary-color;
+  color: white;
+  border-radius: calc(4 * $px);
+  padding: clamp(2px, calc(2 * $px), 2px);
+}
+
+.question {
+  font-size: clamp(16px, calc(20 * $px), 20px);
+}
+
+.textContent {
+  font-size: clamp(13px, calc(16 * $px), 16px);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * $px);
+  flex-wrap: wrap;
+}
+
+.paginationBtn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    display: block;
+    width: clamp(28px, calc(32 * $px), 32px);
+    height: clamp(28px, calc(32 * $px), 32px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.35;
+
+    img {
+      filter: grayscale(1);
+    }
+  }
+}
+
+.pageBtn {
+  all: unset;
+  cursor: pointer;
+  min-width: calc(16 * $px);
+  height: clamp(30px, calc(32 * $px), 32px);
+  padding: 0 clamp(6px, calc(8 * $px), 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: inherit;
+  font: inherit;
+  border-radius: calc(4 * $px);
+
+  &:hover:not(.pageBtnActive) {
+    background: #eee;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 2px;
+  }
+}
+
+.pageBtnActive {
+  background: $primary-color;
+  color: #fff;
+  cursor: default;
+}
+
+.paginationDots {
+  color: inherit;
+  user-select: none;
+}
+
+.showMore {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * $px);
+  justify-content: end;
+  color: $primary-color;
+}
+
+
+
+.sidebarOverlay {
+  display: none;
+}
+
+.closeMenu {
+  display: none;
+}
+
+
+@media (max-width: 1024px) {
+  .qList {
+    margin-left: calc(32 * $px);
+    width: auto;
+    flex: 1;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .mainContainerRow {
+    flex-direction: column;
+  }
+
+  .qList {
+
+    margin-top: 16px;
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .questionContainer {
+    gap: 12px;
+  }
+
+  .containerRow {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: -110%;
+    width: min(85vw, 360px);
+    height: 100dvh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 16px;
+    background: #fff;
+    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    transition: right 0.3s ease;
+  }
+
+  .sidebarOpen {
+    right: 0;
+  }
+
+  .sidebarOverlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 999;
+  }
+
+  .sidebarOverlayOpen {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .closeMenu {
+    display: block;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 1;
+  }
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+.bntContainer {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.btnStart {
+  cursor: pointer;
+  font-size: clamp(13px, calc(16 * $px), 16px);
+  font-weight: 500;
+  border: 1px solid $primary-color;
+  border-radius: calc(12 * $px);
+  padding: clamp(8px, calc(10 * $px), 10px);
+  margin-top: clamp(1px, calc(8 * $px), 10px);
+  width: 30%;
+
+  &:hover:not(.pageBtnActive) {
+    background: #f7f0ff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 2px;
+  }
+
+}

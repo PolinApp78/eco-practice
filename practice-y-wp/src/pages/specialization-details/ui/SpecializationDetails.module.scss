@@ -1,0 +1,123 @@
+@use "../../../styles/variables" as *;
+$px: calc(1 / 1440 * 100vw);
+
+.page {
+  max-width: calc(800 / 1440 * 100vw);
+  margin: 0 auto;
+  padding: clamp(16px, calc(24 * $px), 24px) clamp(8px, calc(24 * $px), 24px);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: calc(16 * $px);
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: $primary-color;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * $px);
+  flex-wrap: wrap;
+  margin-bottom: calc(16 * $px);
+
+  h1 {
+    margin: 0;
+    font-size: clamp(20px, calc(28 * $px), 28px);
+  }
+}
+
+.controls {
+  display: flex;
+  gap: calc(12 * $px);
+}
+
+.editBtn,
+.deleteBtn {
+  all: unset;
+  cursor: pointer;
+  padding: clamp(8px, calc(10 * $px), 10px) clamp(14px, calc(20 * $px), 20px);
+  border-radius: calc(10 * $px);
+  font: inherit;
+  font-size: clamp(14px, calc(16 * $px), 16px);
+  text-align: center;
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 2px;
+  }
+}
+
+.editBtn {
+  background: $primary-color;
+  color: #fff;
+
+  &:hover {
+    background: #9b5ce0;
+  }
+}
+
+.deleteBtn {
+  background: transparent;
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  color: #dc3545;
+
+  &:hover:not(:disabled) {
+    background: rgba(220, 53, 69, 0.08);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: calc(12 * $px);
+  margin-bottom: calc(16 * $px);
+}
+
+.description {
+  margin: 0 0 calc(16 * $px);
+  font-size: clamp(14px, calc(16 * $px), 16px);
+  line-height: 1.5;
+  color: rgba(71, 71, 71, 1);
+}
+
+.meta {
+  display: flex;
+  gap: calc(32 * $px);
+  margin: 0;
+  padding-top: calc(16 * $px);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * $px);
+  }
+
+  dt {
+    font-size: clamp(12px, calc(13 * $px), 13px);
+    color: rgba(120, 120, 120, 1);
+  }
+
+  dd {
+    margin: 0;
+    font-size: clamp(14px, calc(16 * $px), 16px);
+    color: rgba(71, 71, 71, 1);
+  }
+}
+.error {
+  margin-bottom: calc(16 * $px);
+  font-size: clamp(13px, calc(14 * $px), 14px);
+  color: #dc3545;
+}

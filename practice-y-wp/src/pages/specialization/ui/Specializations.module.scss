@@ -1,0 +1,209 @@
+@use "../../../styles/variables" as *;
+
+$px: calc(1 / 1440 * 100vw);
+
+
+
+.controls {
+
+  background-color: white;
+  padding: clamp(14px, calc(20 * $px), 20px);
+  border-radius: calc(24 * $px);
+
+}
+
+.list li {
+
+  background-color: white;
+  padding: clamp(14px, calc(20 * $px), 20px);
+  border-radius: calc(24 * $px);
+
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, calc(20 * $px), 20px);
+}
+
+.page {
+  max-width: calc(1100 / 1440 * 100vw);
+  margin: 0 auto;
+  padding: clamp(16px, calc(24 * $px), 24px) clamp(8px, calc(24 * $px), 24px);
+}
+
+.controls {
+  display: flex;
+  gap: calc(12 * $px);
+  margin-bottom: calc(16 * $px);
+}
+
+.search {
+  all: unset;
+  flex: 1;
+  max-width: clamp(240px, calc(360 * $px), 360px);
+  padding: clamp(8px, calc(10 * $px), 10px) clamp(12px, calc(16 * $px), 16px);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: calc(10 * $px);
+  font: inherit;
+  font-size: clamp(14px, calc(16 * $px), 16px);
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 1px;
+  }
+}
+
+.resetBtn,
+.addBtn,
+.deleteBtn {
+  all: unset;
+  cursor: pointer;
+  padding: clamp(8px, calc(10 * $px), 10px) clamp(12px, calc(20 * $px), 20px);
+  border-radius: calc(10 * $px);
+  font: inherit;
+  font-size: clamp(14px, calc(16 * $px), 16px);
+  text-align: center;
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 2px;
+  }
+}
+
+.resetBtn {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: calc(12 * $px);
+  margin-bottom: calc(16 * $px);
+}
+
+.deleteBtn {
+  background: transparent;
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  color: #dc3545;
+
+  &:hover:not(:disabled) {
+    background: rgba(220, 53, 69, 0.08);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+.addBtn {
+  background: $primary-color;
+  color: #fff;
+
+  &:hover {
+    background: #9b5ce0;
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, calc(12 * $px), 12px);
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, calc(12 * $px), 12px);
+  padding: clamp(10px, calc(14 * $px), 14px) clamp(12px, calc(16 * $px), 16px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: calc(12 * $px);
+  background: #fff;
+}
+
+.checkbox {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+
+  input {
+    width: clamp(16px, calc(18 * $px), 18px);
+    height: clamp(16px, calc(18 * $px), 18px);
+    accent-color: $primary-color;
+    cursor: pointer;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, calc(16 * $px), 16px);
+  flex: 1;
+  min-width: 0;
+
+  color: inherit;
+  text-decoration: none;
+  cursor: default;
+
+  &:hover {
+    background: transparent;
+  }
+}
+
+.image {
+  width: clamp(40px, calc(56 * $px), 56px);
+  height: clamp(40px, calc(56 * $px), 56px);
+  border-radius: calc(8 * $px);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.info {
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 calc(4 * $px);
+    font-size: clamp(16px, calc(18 * $px), 18px);
+  }
+
+  p {
+    margin: 0 0 calc(4 * $px);
+    font-size: clamp(13px, calc(14 * $px), 14px);
+    color: rgba(71, 71, 71, 1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.meta {
+  font-size: clamp(12px, calc(13 * $px), 13px);
+  color: rgba(120, 120, 120, 1);
+}
+
+.empty {
+  padding: clamp(16px, calc(24 * $px), 24px);
+  text-align: center;
+  color: rgba(120, 120, 120, 1);
+}
+
+@media (max-width: 640px) {
+  .controls,
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+
+.error {
+  margin-bottom: calc(12 * $px);
+  font-size: clamp(13px, calc(14 * $px), 14px);
+  color: #dc3545;
+}
+

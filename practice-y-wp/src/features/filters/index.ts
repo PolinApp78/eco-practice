@@ -1,0 +1,15 @@
+export {
+    filtersReducer,
+    selectFilters,
+    selectCurrentPage,
+    setSpecialization,
+    setSkill,
+    setComplexity,
+    setRate,
+    setSearch,
+    setPage,
+    resetFilters,
+    setMode, setQuestionsCount,
+    type TrainingMode,
+    type FiltersState,
+} from "./model/filtersSlice";

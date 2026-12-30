@@ -1,0 +1,48 @@
+@use "../../../styles/variables" as *;
+
+$px: calc(1 / 1440 * 100vw);
+
+.page {
+  min-height: calc(720 * $px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(16px, calc(24 * $px), 24px);
+  gap: calc(24 * $px);
+}
+
+.title {
+  margin: 0;
+  max-width: calc(800 * $px);
+  font-size: clamp(32px, calc(48 * $px), 48px);
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: calc(560 * $px);
+  font-size: clamp(14px, calc(18 * $px), 18px);
+  line-height: 1.5;
+  color: rgba(120, 120, 120, 1);
+}
+
+.joinBtn {
+  all: unset;
+  cursor: pointer;
+  color: white;
+  background-color: $primary-color;
+  border-radius: calc(12 * $px);
+  padding: clamp(8px, calc(10 * $px), 10px) clamp(16px, calc(24 * $px), 24px);
+  font-size: clamp(14px, calc(16 * $px), 16px);
+
+  &:hover {
+    background-color: #9b5ce0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b071f5;
+    outline-offset: 2px;
+  }
+}

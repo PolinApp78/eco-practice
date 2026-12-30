@@ -1,0 +1,203 @@
+@use "../../../styles/variables" as *;
+
+$px: calc(1 / 1440 * 100vw);
+
+.rowContainer {
+  display: flex;
+  justify-content: center;
+  gap: calc(35 * $px);
+  width: 100%;
+  box-sizing: border-box;
+  padding: calc(24 * $px);
+
+  img {
+    width: calc(160 * $px);
+    height: calc(160 * $px);
+  }
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: calc(20 * $px);
+  width: 100%;
+  max-width: calc(804 * $px);
+}
+
+.wrapper {
+  width: 100%;
+  max-width: calc(392 * $px);
+  flex-shrink: 0;
+}
+
+
+.navButtons {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: calc(35 * $px);
+  padding: calc(16 * $px);
+  box-sizing: border-box;
+  background: white;
+  border-radius: calc(24 * $px);
+}
+
+.navBtn {
+  all: unset;
+  cursor: pointer;
+  padding: calc(8 * $px) calc(16 * $px);
+  color: rgba(48, 48, 48, 1);
+
+  &:hover {
+    color: $primary-color;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.35;
+  }
+}
+
+.contentContainer {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: calc(35 * $px);
+  width: 100%;
+}
+
+.rowContentContainer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
+  gap: calc(35 * $px);
+  padding: calc(24 * $px);
+  box-sizing: border-box;
+  background: white;
+  border-radius: calc(24 * $px);
+
+  img {
+    width: calc(160 * $px);
+    height: calc(160 * $px);
+    flex-shrink: 0;
+  }
+
+  h3 {
+    margin: 0;
+    text-align: left;
+    width: 100%;
+    overflow-wrap: break-word;
+  }
+
+}
+
+.longAnswer,
+.shortAnswer {
+  width: 100%;
+  padding: calc(24 * $px);
+  box-sizing: border-box;
+  background: white;
+  border-radius: calc(24 * $px);
+
+  h3 {
+    margin: 0;
+    text-align: left;
+  }
+
+  text-align: justify;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+
+
+.backLink {
+  all: unset;
+  cursor: pointer;
+  padding: calc(8 * $px) calc(16 * $px);
+  color: $primary-color;
+
+  &:hover {
+    color: rgb(231, 215, 255);
+  }
+}
+
+.skillsContainer {
+  display: flex;
+  gap: calc(20 * $px);
+  flex-direction: column;
+  padding: calc(24 * $px);
+  width: 100%;
+  box-sizing: border-box;
+  background: white;
+  border-radius: calc(24 * $px);
+  max-width: calc(392 * $px);
+  min-height: calc(403 * $px);
+}
+
+.skillTitle {
+  text-align: left;
+  margin: 0;
+  color: rgba(71, 71, 71, 1);
+  font-size: calc(16 * $px);
+  width: 100%;
+}
+
+.skillsRowContainer {
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: row;
+  width: 100%;
+  gap: calc(35 * $px);
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+
+.rank {
+  background-color: rgba(248, 248, 248, 1);
+  border-radius: calc(8 * $px);
+  padding: calc(8 * $px);
+  font-weight: 600;
+  font-size: calc(14 * $px);
+  display: flex;
+  gap: calc(8 * $px);
+}
+
+.rankNumber {
+  background-color: $primary-color;
+  color: white;
+  border-radius: calc(4 * $px);
+  padding: calc(2 * $px);
+}
+
+.keywords,
+.skillsItem {
+  font-size: calc(16 * $px);
+  font-weight: 500;
+  border: 1px solid $primary-color;
+  border-radius: calc(12 * $px);
+  padding: calc(10 * $px);
+}
+
+.loading,
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(16 * $px);
+  padding: calc(48 * $px);
+  width: 100%;
+}
+pre {
+  color: #010d4c;
+  background: linear-gradient(to bottom, white, rgb(231, 215, 255), rgba(190, 147, 255, 0.71));
+  padding: calc(16 * $px);
+  border-radius: calc(24 * $px);
+
+  overflow-x: auto;
+  white-space: pre-wrap;
+}

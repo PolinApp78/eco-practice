@@ -1,0 +1,15 @@
+@use "../../../styles/variables" as *;
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(24 / 1440 * 100vw);
+  padding: calc(24 / 1440 * 100vw);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}

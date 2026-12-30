@@ -1,0 +1,121 @@
+@use "../../../styles/variables" as *;
+
+$px: calc(1 / 1440 * 100vw);
+
+.questionContainer {
+    padding-bottom: clamp(10px, calc(15.5 * $px), 15.5px);
+    display: flex;
+    gap: calc(20 * $px);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    gap: calc(20 * $px);
+}
+
+.containerRow {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: calc(20 * $px);
+    cursor: pointer;
+}
+
+.qList {
+    background-color: white;
+    padding: clamp(14px, calc(20 * $px), 20px);
+    border-radius: calc(24 * $px);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sbContainer {
+    display: flex;
+    align-items: center;
+    gap: calc(20 * $px);
+    justify-content: space-between;
+}
+
+.arrow {
+    cursor: pointer;
+    user-select: none;
+}
+
+.accordion {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.3s ease;
+}
+
+.accordionHidden {
+    grid-template-rows: 0fr;
+}
+
+.accordionInner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.rank {
+    background-color: rgba(248, 248, 248, 1);
+    border-radius: calc(8 * $px);
+    padding: clamp(4px, calc(6 * $px), 6px);
+    font-weight: 600;
+    font-size: clamp(12px, calc(14 * $px), 14px);
+    white-space: nowrap;
+}
+
+.rankNumber {
+    background-color: $primary-color;
+    color: white;
+    border-radius: calc(4 * $px);
+    padding: clamp(2px, calc(2 * $px), 2px);
+}
+
+.question {
+    font-size: clamp(16px, calc(20 * $px), 20px);
+}
+
+.textContent {
+    font-size: clamp(13px, calc(16 * $px), 16px);
+}
+
+.showMore {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * $px);
+    justify-content: end;
+    color: $primary-color;
+}
+
+@media (max-width: 1024px) {
+    .qList {
+        margin-left: calc(32 * $px);
+        width: auto;
+        flex: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .qList {
+        margin-top: 16px;
+        width: 100%;
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .questionContainer {
+        gap: 12px;
+    }
+
+    .containerRow {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+
